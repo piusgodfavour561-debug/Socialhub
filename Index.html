@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Social Hub</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ background:#080b09;
+ color:white;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+}
+header{
+ padding:25px 18px;
+ background:#101713;
+ border-bottom:1px solid #1d3828;
+}
+.logo{font-size:25px;font-weight:bold}
+.logo span{color:#16d477}
+header p{color:#9aa79e;margin-top:7px;font-size:13px}
+main{padding:20px;max-width:700px;margin:auto}
+h2{font-size:19px;margin:22px 0 14px}
+.devices{display:flex;gap:12px}
+.device{
+ flex:1;padding:17px 10px;
+ background:#111a14;border:1px solid #244b34;
+ color:white;border-radius:14px;
+ font-size:15px;cursor:pointer;
+}
+.device.active{background:#0d4227;border-color:#16d477}
+.status{color:#16d477;font-size:12px;margin-top:6px}
+.apps{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:13px;
+}
+.app{
+ background:#111713;
+ border:1px solid #202c23;
+ border-radius:16px;
+ padding:17px 5px;
+ text-align:center;
+ text-decoration:none;
+ color:white;
+ transition:.2s;
+}
+.app:active{transform:scale(.96)}
+.app .icon{font-size:32px;margin-bottom:9px}
+.app p{font-size:13px;font-weight:bold}
+footer{
+ text-align:center;color:#78847b;
+ padding:25px;font-size:12px
+}
+.notice{
+ background:#10271a;border:1px solid #1d5132;
+ padding:14px;border-radius:12px;
+ color:#b8d9c4;font-size:13px;
+ line-height:1.5;margin-top:20px
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">SOCIAL<span>HUB</span></div>
+ <p>Your social world in one place.</p>
+</header>
+
+<main>
+ <h2>Choose your device</h2>
+
+ <div class="devices">
+  <button class="device active" onclick="choose(this,'Android')">
+   🤖 Android
+   <div class="status">Select device</div>
+  </button>
+  <button class="device" onclick="choose(this,'iPhone')">
+   🍎 iPhone
+   <div class="status">Select device</div>
+  </button>
+ </div>
+
+ <h2>Social applications</h2>
+
+ <div class="apps">
+  <a class="app" href="https://www.whatsapp.com/" target="_blank">
+   <div class="icon">🟢</div><p>WhatsApp</p>
+  </a>
+  <a class="app" href="https://telegram.org/" target="_blank">
+   <div class="icon">✈️</div><p>Telegram</p>
+  </a>
+  <a class="app" href="https://www.facebook.com/" target="_blank">
+   <div class="icon">🔵</div><p>Facebook</p>
+  </a>
+  <a class="app" href="https://www.instagram.com/" target="_blank">
+   <div class="icon">📸</div><p>Instagram</p>
+  </a>
+  <a class="app" href="https://www.tiktok.com/" target="_blank">
+   <div class="icon">🎵</div><p>TikTok</p>
+  </a>
+  <a class="app" href="https://www.snapchat.com/" target="_blank">
+   <div class="icon">👻</div><p>Snapchat</p>
+  </a>
+  <a class="app" href="https://x.com/" target="_blank">
+   <div class="icon">𝕏</div><p>X</p>
+  </a>
+  <a class="app" href="https://www.youtube.com/" target="_blank">
+   <div class="icon">▶️</div><p>YouTube</p>
+  </a>
+  <a class="app" href="https://www.messenger.com/" target="_blank">
+   <div class="icon">💬</div><p>Messenger</p>
+  </a>
+  <a class="app" href="https://www.threads.net/" target="_blank">
+   <div class="icon">🧵</div><p>Threads</p>
+  </a>
+ </div>
+
+ <div class="notice">
+  <strong>Welcome to SocialHub</strong><br>
+  Select your device and tap any social application to visit its official service. Availability of installed apps depends on your device.
+ </div>
+</main>
+
+<footer>SocialHub © 2026 · All rights reserved</footer>
+
+<script>
+function choose(button,device){
+ document.querySelectorAll('.device').forEach(b=>{
+  b.classList.remove('active');
+  b.querySelector('.status').textContent='Select device';
+ });
+ button.classList.add('active');
+ button.querySelector('.status').textContent='Selected ✓';
+}
+</script>
+</body>
+</html>
+￼Enter
